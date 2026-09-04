@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI画像ギャラリー | おくぽん</title>
+    <meta name="description" content="おくぽんがAIで作った画像を保存し、ダウンロードできるギャラリーページです。">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header class="site-header is-scrolled" data-header>
+      <a class="brand" href="index.html" aria-label="おくぽんについて">
+        <span class="brand-mark">O</span>
+        <span class="brand-text">OKUPON</span>
+      </a>
+      <nav class="site-nav" aria-label="メインナビゲーション">
+        <a href="index.html#profile">About</a>
+        <a href="index.html#apps">Apps</a>
+        <a href="diary.html">Journal</a>
+        <a href="images.html">Images</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-hero">
+        <p class="eyebrow">AI Images</p>
+        <h1>AI画像ギャラリー</h1>
+      </section>
+
+      <section class="section" aria-labelledby="gallery-title">
+        <div class="section-kicker">Gallery</div>
+        <h2 id="gallery-title">保存した画像</h2>
+        <div id="gallery" class="gallery-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>OKUPON / MASUUP</p>
+      <a href="index.html">Home</a>
+    </footer>
+
+    <script src="gallery-data.js"></script>
+    <script src="gallery.js"></script>
+  </body>
+</html>

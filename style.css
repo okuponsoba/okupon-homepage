@@ -419,62 +419,17 @@ h3 {
 }
 
 .apps-section {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  color: var(--white);
-  background:
-    linear-gradient(135deg, rgba(9, 16, 22, 0.76), rgba(16, 35, 31, 0.70)),
-    url("apps-math-bg.png") center / cover no-repeat,
-    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
-    radial-gradient(circle at 12% 16%, rgba(84, 215, 232, 0.28), transparent 24rem),
-    radial-gradient(circle at 86% 18%, rgba(213, 168, 79, 0.20), transparent 22rem),
-    linear-gradient(135deg, #091016 0%, #10231f 48%, #1d2430 100%);
-  background-size: 36px 36px, 36px 36px, auto, auto, auto;
-}
-
-.apps-section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(115deg, transparent 0 16%, rgba(84, 215, 232, 0.14) 16% 17%, transparent 17% 100%),
-    linear-gradient(132deg, transparent 0 42%, rgba(255, 255, 255, 0.08) 42% 43%, transparent 43% 100%),
-    linear-gradient(28deg, transparent 0 64%, rgba(213, 168, 79, 0.16) 64% 65%, transparent 65% 100%);
-  pointer-events: none;
-}
-
-.apps-section::after {
-  content: "";
-  position: absolute;
-  right: clamp(20px, 8vw, 110px);
-  top: 74px;
-  z-index: -1;
-  width: clamp(180px, 30vw, 380px);
-  aspect-ratio: 1;
-  border: 1px solid rgba(84, 215, 232, 0.34);
-  border-radius: 50%;
-  box-shadow:
-    inset 0 0 0 1px rgba(255,255,255,0.07),
-    0 0 90px rgba(84, 215, 232, 0.16);
-  opacity: 0.7;
-}
-
-.apps-section .section-kicker,
-.apps-heading p {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.apps-heading h2 {
-  color: var(--white);
+  background: #ffffff;
 }
 
 .diary-section {
   background:
     linear-gradient(135deg, rgba(213, 168, 79, 0.14), transparent 38%),
     #f7f4ef;
+}
+
+.image-section {
+  background: #ffffff;
 }
 
 .apps-heading {
@@ -493,7 +448,19 @@ h3 {
   margin-bottom: 34px;
 }
 
+.image-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: end;
+}
+
 .diary-heading p {
+  max-width: 760px;
+  color: var(--muted);
+}
+
+.image-heading p {
   max-width: 760px;
   color: var(--muted);
 }
@@ -504,25 +471,11 @@ h3 {
   gap: 24px;
   align-items: center;
   padding: clamp(24px, 4vw, 44px);
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid var(--line);
   border-radius: 8px;
   background:
-    linear-gradient(120deg, rgba(84, 215, 232, 0.16), transparent 36%),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.075));
-  box-shadow: 0 22px 70px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(16px) saturate(1.18);
-}
-
-.app-card h3 {
-  color: var(--white);
-}
-
-.app-card p {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.app-label {
-  color: rgba(213, 168, 79, 0.88);
+    linear-gradient(120deg, rgba(84, 215, 232, 0.12), transparent 34%),
+    #f7f4ef;
 }
 
 .app-card + .app-card {
@@ -579,6 +532,61 @@ h3 {
   display: grid;
   gap: 18px;
   max-width: 980px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.gallery-card {
+  display: grid;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.gallery-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, rgba(84, 215, 232, 0.12), transparent 48%),
+    #edf1ee;
+}
+
+.gallery-card h2 {
+  margin-bottom: 6px;
+  font-size: 1.18rem;
+}
+
+.gallery-card p {
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+
+.gallery-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.empty-gallery {
+  padding: clamp(28px, 5vw, 54px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background:
+    linear-gradient(135deg, rgba(84, 215, 232, 0.1), transparent 42%),
+    #ffffff;
+}
+
+.empty-gallery p {
+  max-width: 720px;
+  color: var(--muted);
 }
 
 .diary-list article {
@@ -676,8 +684,13 @@ blockquote span {
   .split-grid,
   .apps-heading,
   .diary-heading,
+  .image-heading,
   .app-card {
     grid-template-columns: 1fr;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .principle-grid {
@@ -717,5 +730,9 @@ blockquote span {
 
   .site-footer {
     display: grid;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
   }
 }
